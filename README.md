@@ -2,6 +2,8 @@
 
 ![MAGIC POOM on a POOM, with an eye where the 8 should be](pictures/header.png)
 
+[![Install on your POOM](https://jaychugstein.github.io/POOM-Apps/images/install.png)](https://jaychugstein.github.io/POOM-Apps/#MagicPoom)
+
 **Ask it something. Shake it. Something in the dark floats up and tells you. It has never once been unsure of itself, and it would like you to stop asking how it knows.**
 
 MAGIC POOM is a fortune-telling ball for the [POOM](https://github.com/The-POOM/the_poom) handheld. A twenty-sided die floats in black liquid behind a round window. It tumbles when you shake it, rises out of the murk, taps the glass, and settles flat with your answer.
@@ -32,7 +34,7 @@ MAGIC POOM is a fortune-telling ball for the [POOM](https://github.com/The-POOM/
 
 ## How to ask
 
-1. Open **THE GAMER** on the POOM, then **MAGIC POOM**.
+1. Open it on the POOM: **THE GAMER**, then **GAME SLOT**, then **PLAY CURRENT GAME**.
 2. **Lay it flat** on a table when it asks. The bubble settles, the ring fills, and it says **GOT IT**. That teaches it which way is level.
 3. Pick it up and **shake it**. The ball rolls over and shows you its window.
 4. **Ask a yes or no question out loud**, and shake again.
@@ -125,6 +127,18 @@ New answers are dealt onto the faces while the die is too deep to read. After th
 
 ## Put it on your POOM
 
+[![Install on your POOM](https://jaychugstein.github.io/POOM-Apps/images/install.png)](https://jaychugstein.github.io/POOM-Apps/#MagicPoom)
+
+1. Open **[the install page](https://jaychugstein.github.io/POOM-Apps/#MagicPoom)** in **Chrome or Edge** on a computer.
+2. Switch your POOM off and plug it in, using its right-side port. Hold **A** while you switch it on.
+3. Click **Install** under MAGIC POOM, and pick **USB JTAG/serial debug unit**.
+4. Switch the POOM off and on. MAGIC POOM starts.
+
+To open it again later: **THE GAMER**, then **GAME SLOT**, then **PLAY CURRENT GAME**. Your POOM needs firmware 1.0.19 or newer.
+
+<details>
+<summary>Build it into the firmware yourself</summary>
+
 You need a Mac with the [POOM firmware](https://github.com/The-POOM/the_poom) in `~/esp/the_poom`, and ESP-IDF, the way the POOM's own instructions set it up. It was built with firmware 1.0.19.
 
 1. Download the `MagicPoom` zip, `magicpoom-build.sh` and `magicpoom-flash.sh` from [Releases](../../releases) into Downloads. Don't unzip the zip.
@@ -144,6 +158,8 @@ You need a Mac with the [POOM firmware](https://github.com/The-POOM/the_poom) in
 5. Restart the POOM and open **THE GAMER**, then **MAGIC POOM**.
 
 The build keeps any other apps you've added. If space is tight, it makes room by leaving out debug messages.
+
+</details>
 
 ## For tinkerers
 
