@@ -1,10 +1,10 @@
 # Credits
 
-MAGIC POOM was made by Jay Chugstein for the POOM handheld. Its code is under the MIT licence (see `LICENSE`). Its die, liquid, letters, sounds and answers were made for this app.
+MAGIC POOM BALL was made by Jay Chugstein for the POOM handheld. Its code is under the MIT licence (see `LICENSE`). Its die, liquid, letters, sounds and answers were made for this app.
 
 ## What it's built on
 
-MAGIC POOM is built inside the POOM firmware and uses these parts of it. None of their code is copied into its files.
+MAGIC POOM BALL is built inside the POOM firmware and uses these parts of it. None of their code is copied into its files.
 
 | Part | By | Licence | What it's used for |
 | --- | --- | --- | --- |

@@ -1,5 +1,12 @@
 # What's new
 
+## 0.7
+- A new name: MAGIC POOM BALL.
+- A new title screen, with a bolder ball and the whole name.
+- Answers come up in about a second, instead of about three.
+- Smoother, and quicker to follow your hand. It draws up to 50 pictures a second, up from 30.
+- The die is drawn with clean lines and solid sides, with no more dots.
+
 ## 0.6
 - First release on GitHub.
 - Fixed: it could get stuck if you shook it just as it was sinking back down after a long wait.

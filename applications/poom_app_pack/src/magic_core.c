@@ -1,4 +1,4 @@
-/* MAGIC POOM by Jay Chugstein. SPDX-License-Identifier: MIT. The app's brain: no hardware in here. */
+/* MAGIC POOM BALL by Jay Chugstein. SPDX-License-Identifier: MIT. The app's brain: no hardware in here. */
 #include "magic_core.h"
 #include <math.h>
 #include <stddef.h>

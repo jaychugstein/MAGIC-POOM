@@ -1,7 +1,7 @@
-# MAGIC POOM
+# MAGIC POOM BALL
 
 <p align="center">
-  <img src="pictures/header.png" alt="MAGIC POOM on a POOM, with an eye where the 8 should be">
+  <img src="pictures/header.png" alt="MAGIC POOM BALL on a POOM, with an eye where the 8 should be">
 </p>
 
 <p align="center">
@@ -10,17 +10,17 @@
 
 **Ask it something. Shake it. Something in the dark floats up and tells you. It has never once been unsure of itself, and it would like you to stop asking how it knows.**
 
-MAGIC POOM is a fortune-telling ball for the [POOM](https://github.com/The-POOM/the_poom) handheld. A twenty-sided die floats in black liquid behind a round window. It tumbles when you shake it, rises out of the murk, taps the glass, and settles flat with your answer.
+MAGIC POOM BALL is a fortune-telling ball for the [POOM](https://github.com/The-POOM/the_poom) handheld. A twenty-sided die floats in black liquid behind a round window. It tumbles when you shake it, rises out of the murk, taps the glass, and settles flat with your answer.
 
 <p align="center">
   <img src="pictures/asking.gif" alt="Shaking the POOM, and an answer floating up">
 </p>
 
-**Version 0.6** · [Meet it](#meet-it) · [How to ask](#how-to-ask) · [How it works](#how-it-works) · [Put it on your POOM](#put-it-on-your-poom)
+**Version 0.7** · [Meet it](#meet-it) · [How to ask](#how-to-ask) · [How it works](#how-it-works) · [Put it on your POOM](#put-it-on-your-poom)
 
 ## Meet it
 
-**Name:** MAGIC POOM. It had another one. It won't say.
+**Name:** MAGIC POOM BALL. It had another one. It won't say.
 
 **Age:** It was already old when the ball was made.
 
@@ -46,7 +46,7 @@ MAGIC POOM is a fortune-telling ball for the [POOM](https://github.com/The-POOM/
 2. **Lay it flat** on a table when it asks. The bubble settles, the ring fills, and it says **GOT IT**. That teaches it which way is level.
 3. Pick it up and **shake it**. The ball rolls over and shows you its window.
 4. **Ask a yes or no question out loud**, and shake again.
-5. Hold it so you can read it, and wait. It takes about three seconds. It's choosing its words.
+5. Hold it so you can read it, and wait. It takes about a second. It already knew.
 
 The lights glow **green** for yes, **red** for no and **orange** when it won't say. Each one has its own sound, too: yes climbs, no sinks, and the others can't settle.
 
@@ -99,7 +99,7 @@ There are 20 ways to say yes, 20 ways to say no, and 4 ways to not say. For each
 
 ## How it works
 
-There are no canned animations. Everything you see is worked out about 30 times a second from how the POOM is really moving.
+There are no canned animations. Everything you see is worked out up to 50 times a second from how the POOM is really moving.
 
 ### 1. Feeling your hand
 
@@ -114,13 +114,13 @@ While it's lying flat, it averages about a second of readings. That tells it wha
 It's a real twenty-sided solid, with a position, a spin, and weight. The face you read is whichever one ends up against the window.
 
 - **It floats**, so it always heads for whichever way is up.
-- **The glass stops it.** The first corner to touch pushes back, and it rolls until a face is flat.
+- **The glass stops it.** The first corner to touch pushes back, and it rolls until a face is flat. You get your answer as soon as you can read it, and it finishes straightening up while you do.
 - **The liquid is slow.** When you turn the ball, the liquid stays still at first, then gets dragged along, and the die goes with the liquid.
 - **Shaking** throws it about and knocks it into the walls. The app works out how much of your shake is across, up and down, in and out, or twisting, and spins the die to match.
 
 ### 4. The dark
 
-The POOM's screen can only do on or off, with no greys. The liquid swallows light with depth, so each side of the die gets one even tone, from solid white to nothing, depending on how deep it is and how much it's turned toward you. That's what makes it rise out of the murk instead of just appearing. Once it settles, everything goes dark except your answer.
+The POOM's screen can only do on or off, with no greys. The liquid swallows light with depth, so the edges of the die grow in from its corners as it comes up, and each side lights from the middle outwards as it turns toward you. That's what makes it rise out of the murk instead of just appearing. Once it settles, everything goes dark except your answer.
 
 While you shake, the liquid clears a little, so you can see the faces and words going past.
 
@@ -145,8 +145,8 @@ New answers are dealt onto the faces while the die is too deep to read. After th
 
 1. Open **[the install page](https://jaychugstein.github.io/POOM-Apps/#MagicPoom)** in **Chrome or Edge** on a computer.
 2. Switch your POOM off and plug it in, using its right-side port. Hold **A** while you switch it on.
-3. Click **Install** under MAGIC POOM, and pick **USB JTAG/serial debug unit**.
-4. Switch the POOM off and on. MAGIC POOM starts.
+3. Click **Install** under MAGIC POOM BALL, and pick **USB JTAG/serial debug unit**.
+4. Switch the POOM off and on. MAGIC POOM BALL starts.
 
 To open it again later: **THE GAMER**, then **GAME SLOT**, then **PLAY CURRENT GAME**. Your POOM needs firmware 1.0.19 or newer.
 
@@ -169,7 +169,7 @@ You need a Mac with the [POOM firmware](https://github.com/The-POOM/the_poom) in
    bash ~/Downloads/magicpoom-flash.sh
    ```
 
-5. Restart the POOM and open **THE GAMER**, then **MAGIC POOM**.
+5. Restart the POOM and open **THE GAMER**, then **MAGIC POOM BALL**.
 
 The build keeps any other apps you've added. If space is tight, it makes room by leaving out debug messages.
 
@@ -192,6 +192,6 @@ Want to give it new things to say? Add a row to `ANSWERS`. Put `|` between lines
 
 MIT. See [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md). Made by Jay Chugstein.
 
-MAGIC POOM is its own thing, and isn't connected with or endorsed by the makers of any other fortune-telling ball.
+MAGIC POOM BALL is its own thing, and isn't connected with or endorsed by the makers of any other fortune-telling ball.
 
 *It says thank you for reading. It says it was watching.*

@@ -1,4 +1,4 @@
-// MAGIC POOM, by Jay Chugstein
+// MAGIC POOM BALL, by Jay Chugstein
 // SPDX-License-Identifier: MIT
 //
 // The hardware side: the motion chip, the screen, the lights, the buzzer, the buttons and the save.
@@ -39,7 +39,7 @@
 #define MGX_TAG "magicpoom"
 #define MGX_STACK (8192U)
 #define MGX_PRIO (4U)
-#define MGX_FRAME_US (33333LL)
+#define MGX_FRAME_US (20000LL)      /* 50 pictures a second, when there's time */
 #define MGX_MENU_RESUME "poom/menu/resume"
 #define MGX_NVS "magicpoom"
 #define MGX_LED_MOST (3800U)         /* all the light values added up: about 300 mA. Full white on all nine would be 540 */

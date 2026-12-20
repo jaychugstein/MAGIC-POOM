@@ -118,7 +118,7 @@ void mg_tick(mg_t *g, float dt, uint32_t now)
 {
     dt = clampf(dt, 0.005f, 0.08f); if (g->no_chip) for (int k = 0; k < 3; ++k) g->lin[k] = g->gyro[k] = 0;      /* don't keep pushing on an old reading */
     g->now = now; g->t += dt; g->state_s += dt; memset(g->fb, 0, sizeof(g->fb));
-    if (g->screen == MS_IN) { for (int i = 0; i < 2; ++i) float_(g, dt * 0.5f); }
+    if (g->screen == MS_IN) { const int n = dt > 0.05f ? 3 : (dt > 0.026f ? 2 : 1); for (int i = 0; i < n; ++i) float_(g, dt / (float)n); }
     else {
         const float tw = sqrtf(dot3(g->gyro, g->gyro)) / 57.3f; g->energy += ((clampf(g->lin_hi - 0.25f, 0, 2) * 2) + (clampf(tw - 3, 0, 8) * 0.1f) - (g->energy * 2.4f)) * dt; g->lin_hi *= expf(-dt * 14);
         if (g->energy > 0.36f && g->state_s > 1.0f) open_up(g);
@@ -142,12 +142,12 @@ void mg_tick(mg_t *g, float dt, uint32_t now)
             g->eye[2] += (clampf((-g->down[0] * 2) + dart, -1, 1) - g->eye[2]) * clampf(dt * 16, 0, 1); g->eye[3] += (clampf((g->down[1] - 0.6f) * 2, -1, 1) - g->eye[3]) * clampf(dt * 10, 0, 1);
         }
         /* and the light isn't good in here */
-        g->dead_s -= dt; if (g->dead_s < -0.3f && (rnd(g) % 75U) == 0) g->dead_s = 0.05f + (rf(g) * 0.12f);
+        g->dead_s -= dt; if (g->dead_s < -0.3f && (rnd(g) % 125U) == 0) g->dead_s = 0.05f + (rf(g) * 0.12f);
         const bool out = g->dead_s > 0;
         draw_ball(g->fb, 33, 32, 29, g->spin[0], g->spin[1], g->eye);
-        if (!out) { thorns(g->fb, "MAGIC", 66, 8); thorns(g->fb, "POOM", 72, 26); }
-        if (g->no_chip) text_(g->fb, "NO MOTION", 69, 50, 1, true);
-        else { text_(g->fb, "SHAKE ME", 72, 50, 1, true); const int fade = (int)((sinf(g->t * 1.7f) + 0.75f) * 52); for (int y = 50; y < 57; ++y) for (int x = 70; x < 124; ++x) if (BAYER[y & 7][x & 7] >= fade) dot_(g->fb, x, y, false); }
+        if (!out) { thorns(g->fb, "MAGIC", 69, 3); thorns(g->fb, "POOM", 73, 19); thorns(g->fb, "BALL", 75, 35); }
+        if (g->no_chip) text_(g->fb, "NO MOTION", 71, 55, 1, true);
+        else if (sinf(g->t * 2.4f) > -0.45f) text_(g->fb, "SHAKE ME", 74, 55, 1, true);
     } else if (g->screen == MS_TURN) {
         g->turn_s += dt; const float k = ease(g->turn_s / 1.5f), z = ease((g->turn_s - 0.55f) / 1.15f), r = 29 * expf(z * 1.39f);
         if (g->turn_s > 1.72f) { g->screen = MS_IN; g->rising = true; g->energy = 0; g->lin_hi = 0; g->rise_s = 0; for (int i = 0; i < 3; ++i) g->w[i] = rs(g) * 4; inside(g); }

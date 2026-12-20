@@ -61,20 +61,21 @@ static void float_(mg_t *g, float dt)
     /* ---- is it being shaken? ---- */
     const float tw = sqrtf(dot3(g->gyro, g->gyro)) / 57.3f;              /* turning, radians a second */
     const float push = clampf(g->lin_hi - 0.22f, 0, 2.5f) + (clampf(tw - 2.6f, 0, 8) * 0.14f); g->lin_hi *= expf(-dt * 14);
-    g->energy += ((push * 2.2f) - (g->energy * 2.1f)) * dt; g->energy = clampf(g->energy, 0, 1.6f);
+    g->energy += ((push * 2.2f) - (g->energy * (push > 0.02f ? 2.1f : 9.0f))) * dt;      /* stops as soon as your hand does */
+    g->energy = clampf(g->energy, 0, 1.6f);
     g->stirred += (((g->energy > 0.145f ? 1.0f : 0.0f) - g->stirred) * clampf(dt * 5, 0, 1));
-    g->calm += (((g->shown ? 1.0f : 0.0f) - g->calm) * clampf(dt * 4, 0, 1));
+    g->calm += (((g->shown ? 1.0f : 0.0f) - g->calm) * clampf(dt * 7, 0, 1));
     const bool stir = g->energy > 0.145f; const bool over = g->down[2] < -0.45f;       /* the window is facing the floor */
     g->over_s = over ? g->over_s + dt : 0;
     if (stir) { g->stir_s += dt; g->calm_s = 0; } else { g->calm_s += dt; if (g->calm_s > 0.5f) g->stir_s = 0; }
-    if (!g->shaken && (g->stir_s > 0.12f || g->over_s > 0.45f)) {
+    if (!g->shaken && (g->stir_s > 0.05f || g->over_s > 0.45f)) {
         g->shaken = true; g->rising = false; g->shown = false; g->touching = false; g->crisp = false; g->sink_s = 0; g->dealt = g->resting = false;
         for (int k = 0; k < 3; ++k) g->hand[k] = absf(g->w[k]) > 0.5f ? (g->w[k] > 0 ? 1.0f : -1.0f) : ((rnd(g) & 16U) ? 1.0f : -1.0f);
     }
     if (g->shaken) {
         g->sink_s += dt;
-        if (!g->dealt && g->sink_s > 0.34f && g->p[2] > rin + 34) { deal(g); g->dealt = true; }
-        if (g->dealt && g->calm_s > 0.28f && !over && g->p[2] > rin + 52) { g->rising = true; g->shaken = false; g->rise_s = 0; }
+        if (!g->dealt && g->sink_s > 0.3f && g->p[2] > rin + 24) { deal(g); g->dealt = true; }
+        if (g->dealt && g->calm_s > 0.1f && !over) { g->rising = true; g->shaken = false; g->rise_s = 0; }
     }
     /* left alone for a while, it drifts back down, and comes up asking for another */
     if (g->shown && g->mood != MG_HINT && g->shown_s > 75) { g->shown = g->touching = g->crisp = false; g->resting = true; g->sink_s = 0; }
@@ -100,11 +101,11 @@ static void float_(mg_t *g, float dt)
     float want[3] = { clampf(-g->down[0] * 24, -17, 17), 0, up ? (off_glass > 0 ? rin + off_glass : -30) : (g->energy > 0.17f ? rin + 23 + (sinf(g->t * 6) * (9 + (48 * clampf(g->way[2], 0, 1)))) : rin + 88) };
     float tip = 0; if (g->front >= 0) tip = g->face[g->front].down ? -TRI_H / 6 : TRI_H / 6;      /* a triangle's middle isn't halfway up it */
     const bool pd = tip < 0; want[1] = (up ? tip : 0) + clampf((0.55f - g->down[1]) * 13, pd ? 0 : -8, pd ? 8 : 0);      /* never so far that the words go off the edge */
-    const float kz = up ? 1.7f : 7.5f + (30 * clampf(g->way[2], 0, 1)); const float bob = sinf(g->t * 1.35f) * 1.3f, swy = sinf((g->t * 0.83f) + 1) * 1.2f;
+    const float kz = up ? 24.0f : 7.5f + (30 * clampf(g->way[2], 0, 1)); const float bob = sinf(g->t * 1.35f) * 1.3f, swy = sinf((g->t * 0.83f) + 1) * 1.2f;
     const float kick = g->shown ? 260.0f : 420.0f;
-    g->v[0] += (((want[0] + swy - g->p[0]) * 7.0f) - (g->v[0] * 3.1f) - (clampf(g->lin[0], -2, 2) * kick)) * dt;
-    g->v[1] += (((want[1] + bob - g->p[1]) * 7.0f) - (g->v[1] * 3.1f) - (clampf(g->lin[1], -2, 2) * kick)) * dt;
-    g->v[2] += (((want[2] - g->p[2]) * kz) - (g->v[2] * (up ? 2.3f : 3.5f)) - (clampf(g->lin[2], -2, 2) * kick * 0.6f)) * dt;
+    g->v[0] += (((want[0] + swy - g->p[0]) * 20.0f) - (g->v[0] * 5.5f) - (clampf(g->lin[0], -2, 2) * kick)) * dt;
+    g->v[1] += (((want[1] + bob - g->p[1]) * 20.0f) - (g->v[1] * 5.5f) - (clampf(g->lin[1], -2, 2) * kick)) * dt;
+    g->v[2] += (((want[2] - g->p[2]) * kz) - (g->v[2] * (up ? 7.0f : 3.5f)) - (clampf(g->lin[2], -2, 2) * kick * 0.6f)) * dt;
     const float lim[2] = {g->shown ? 19.0f : 42.0f, g->shown ? 20.0f : 24.0f};
     for (int k = 0; k < 3; ++k) g->p[k] += g->v[k] * dt;
     for (int k = 0; k < 2; ++k) if (absf(g->p[k]) > lim[k]) { g->p[k] = g->p[k] > 0 ? lim[k] : -lim[k]; g->v[k] *= -0.45f; }
@@ -125,7 +126,7 @@ static void float_(mg_t *g, float dt)
        on the glass and tips, more so when it's barely touching ---- */
     const float loose = clampf((0.55f - g->down[2]) * 1.6f, 0, 1);
     const float tx = clampf(-g->v[1] * 0.012f, -0.2f, 0.2f) + (loose * (0.16f * g->down[1])), ty = clampf(g->v[0] * 0.012f, -0.2f, 0.2f) - (loose * 0.16f * g->down[0]);
-    g->tip[0] += (tx - g->tip[0]) * clampf(dt * 3, 0, 1); g->tip[1] += (ty - g->tip[1]) * clampf(dt * 3, 0, 1);
+    g->tip[0] += (tx - g->tip[0]) * clampf(dt * 6, 0, 1); g->tip[1] += (ty - g->tip[1]) * clampf(dt * 6, 0, 1);
     float off = 9;
     if (up) {
         g->rise_s += dt; const float close = clampf(1.0f - ((g->p[2] - rin) / 95.0f), 0, 1);
@@ -135,10 +136,13 @@ static void float_(mg_t *g, float dt)
         float tr = 0; for (int k = 0; k < 3; ++k) tr += dot3(g->R[k], T[k]);
         if (tr < -0.2f) { const float l = sqrtf(dot3(e, e)); if (l < 0.5f) e[2] += 0.5f; }      /* upside down: give it a push one way */
         off = sqrtf(dot3(e, e)) + (tr < 1 ? 1.0f : 0);
-        const float late = clampf(g->rise_s - 2.2f, 0, 3);      /* never keeps you waiting too long */
-        const float stiff = 26.0f * hold * (1 + late), drag = 1.2f + (4.6f * hold * (1 + (late * 0.5f)));
+        const float late = clampf((g->rise_s - 0.7f) * 2, 0, 3);      /* never keeps you waiting too long */
+        const float stiff = 210.0f * hold * (1 + late), drag = 1.2f + (20.0f * hold * (1 + (late * 0.5f)));
         for (int k = 0; k < 3; ++k) g->w[k] += ((e[k] * stiff) - (g->w[k] * drag)) * dt;
-        if (g->touching && !g->shown && off < 0.16f && g->rise_s > 0.8f) {
+        /* it doesn't have to be dead straight to count. As soon as you can read it, that's your answer, and it
+           finishes straightening up while you do */
+        const bool seen = g->p[2] < rin + 12 && tr > 1.6f && absf(e[0]) < 0.24f && absf(e[1]) < 0.24f && absf(e[2]) < 0.5f;
+        if (seen && !g->shown && g->rise_s > 0.25f) {
             g->shown = true; g->rising = false; g->shown_s = 0; g->answer = g->face[f].id; g->mood = g->face[f].mood;
             if (g->mood != MG_HINT) { g->recent[g->recent_i] = g->answer; g->recent_i = (uint8_t)((g->recent_i + 1) % 12); }
             /* low and slow, with a shiver in it. Yes climbs, no sinks, and the others can't settle */
@@ -151,14 +155,14 @@ static void float_(mg_t *g, float dt)
     turn_by(g->R, g->w, dt); tidy(g->R);
     if (g->shown) g->shown_s += dt;
     /* once it's as good as still, line it up with the screen's dots so the words are sharp */
-    g->crisp = g->shown && absf(g->tip[0]) + absf(g->tip[1]) < (g->crisp ? 0.075f : 0.05f) && g->p[2] < rin + 3 && off < (g->crisp ? 0.085f : 0.045f) && sp < (g->crisp ? 0.9f : 0.35f);
+    g->crisp = g->shown && absf(g->tip[0]) + absf(g->tip[1]) < (g->crisp ? 0.5f : 0.4f) && g->p[2] < rin + 3 && off < (g->crisp ? 0.55f : 0.42f) && sp < (g->crisp ? 3.0f : 1.3f);
 
     /* ---- bubbles, specks, and the pocket of air that's always at the top ---- */
     g->spawn += dt * ((g->energy > 0.12f ? 14 + (g->energy * 60) : 0.35f) + (g->rising ? 7 : 0));
     while (g->spawn > 1) { g->spawn -= 1; if (g->rising) bubble(g, g->p[0] + (rs(g) * 34), g->p[1] + (rs(g) * 26), rf(g) * 2.6f); else bubble(g, rs(g) * 54, (rs(g) * 24) + (g->energy > 0.12f ? 0 : 24 * (g->down[1] > 0 ? 1 : -1)), rf(g) * (g->energy > 0.12f ? 4.2f : 1.6f)); }
     for (int i = 0; i < MG_BUBS; ++i) {
         mg_bub_t *b = &g->bub[i]; if (b->life <= 0) continue;
-        b->life -= dt; b->age += dt; const float lift = 34 + (b->r * 16), wb = sinf(b->age * 7) * 8;
+        b->life -= dt; b->age += dt; const float lift = 34 + (b->r * 16), ph = b->age * 1.1140846f, q = ((ph - floorf(ph)) * 4) - 2, wb = q * (2 - absf(q)) * -8;
         b->vx += (((-g->down[0] * lift) + wb - (g->w[2] * b->y * 0.8f) - b->vx) * 4 - (g->lin[0] * 300)) * dt; b->vy += (((-g->down[1] * lift) + (g->w[2] * b->x * 0.8f) - b->vy) * 4 - (g->lin[1] * 300)) * dt;
         b->x += b->vx * dt; b->y += b->vy * dt; if ((b->x * b->x) + (b->y * b->y) > 57 * 57 || b->y < -35 || b->y > 35) b->life = 0;
     }

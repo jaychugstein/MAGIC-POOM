@@ -1,6 +1,6 @@
 #!/bin/bash
-# MAGIC POOM build script (v0.6)
-# Puts MAGIC POOM into the POOM firmware at ~/esp/the_poom and builds it.
+# MAGIC POOM BALL build script (v0.7)
+# Puts MAGIC POOM BALL into the POOM firmware at ~/esp/the_poom and builds it.
 # Run it with:  bash ~/Downloads/magicpoom-build.sh
 
 POOM="$HOME/esp/the_poom"
@@ -8,29 +8,29 @@ APP="$POOM/applications/poom_app_pack"
 
 fail() { echo; echo "BUILD FAILED: $1"; exit 1; }
 
-# 1. Find the MAGIC POOM files: the newest MagicPoom zip in Downloads or on the Desktop
+# 1. Find the MAGIC POOM BALL files: the newest MagicPoom zip in Downloads or on the Desktop
 #    (or the folder Safari makes when it unzips by itself)
-ZIP="$(ls -t "$HOME"/Downloads/MagicPoom-v0.6*.zip "$HOME"/Desktop/MagicPoom-v0.6*.zip 2>/dev/null | head -1)"
+ZIP="$(ls -t "$HOME"/Downloads/MagicPoom-v0.7*.zip "$HOME"/Desktop/MagicPoom-v0.7*.zip 2>/dev/null | head -1)"
 
 TMP="$(mktemp -d)"
 if [ -n "$ZIP" ]; then
   echo "Using $ZIP"
   unzip -q -o "$ZIP" -d "$TMP" || fail "couldn't unzip $ZIP"
 else
-  DIR="$(ls -td "$HOME"/Downloads/MagicPoom-v0.6*/ "$HOME"/Desktop/MagicPoom-v0.6*/ 2>/dev/null | head -1)"
-  [ -n "$DIR" ] || fail "there's no MagicPoom-v0.6 zip or folder in Downloads or on the Desktop"
+  DIR="$(ls -td "$HOME"/Downloads/MagicPoom-v0.7*/ "$HOME"/Desktop/MagicPoom-v0.7*/ 2>/dev/null | head -1)"
+  [ -n "$DIR" ] || fail "there's no MagicPoom-v0.7 zip or folder in Downloads or on the Desktop"
   echo "Using the folder $DIR"
   cp -R "$DIR/." "$TMP/"
 fi
 
 C_FILE="$(find "$TMP" -path '*applications/poom_app_pack/src/menu_magic.c' | head -1)"
-[ -n "$C_FILE" ] || fail "menu_magic.c isn't in the MAGIC POOM files"
+[ -n "$C_FILE" ] || fail "menu_magic.c isn't in the MAGIC POOM BALL files"
 SRC="${C_FILE%/applications/poom_app_pack/src/menu_magic.c}"
 
 # 2. Check the POOM firmware is there
 [ -d "$POOM/.git" ] || fail "the POOM firmware isn't at $POOM"
 
-# 3. Copy MAGIC POOM in
+# 3. Copy MAGIC POOM BALL in
 for f in menu_magic.c magic_core.c magic_core.h mg_text.inc mg_draw.inc mg_float.inc mg_show.inc; do
   cp "$SRC/applications/poom_app_pack/src/$f" "$APP/src/" || fail "couldn't copy $f"
 done
@@ -55,10 +55,10 @@ if ! command -v idf.py >/dev/null 2>&1; then
 fi
 command -v idf.py >/dev/null 2>&1 || fail "couldn't find ESP-IDF on this Mac"
 
-# 5. Add MAGIC POOM to THE GAMER menu (safe to run again, and leaves your other apps alone)
+# 5. Add MAGIC POOM BALL to THE GAMER menu (safe to run again, and leaves your other apps alone)
 cd "$POOM" || fail "couldn't open $POOM"
 python3 "$TMP/add_to_menu.py" "$POOM/applications/poom_menu/src/poom_menu.c" || fail "the menu change didn't fit this POOM firmware"
-echo "MAGIC POOM files in place"
+echo "MAGIC POOM BALL files in place"
 rm -rf "$TMP"
 
 # 6. New files need the build to look at the app folder again

@@ -1,4 +1,4 @@
-/* MAGIC POOM: the part that doesn't touch any hardware. A twenty-sided die floats in dark liquid behind
+/* MAGIC POOM BALL: the part that doesn't touch any hardware. A twenty-sided die floats in dark liquid behind
    a round window. SPDX-License-Identifier: MIT. By Jay Chugstein. */
 #ifndef MAGIC_CORE_H
 #define MAGIC_CORE_H

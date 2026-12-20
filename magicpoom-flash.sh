@@ -1,5 +1,5 @@
 #!/bin/bash
-# MAGIC POOM flash script (v0.6)
+# MAGIC POOM BALL flash script (v0.7)
 # Flashes the firmware that the build script made onto the POOM.
 # First hold A while you turn the POOM on, then plug it into the Mac.
 # Run it with:  bash ~/Downloads/magicpoom-flash.sh
