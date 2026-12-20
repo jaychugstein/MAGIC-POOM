@@ -1,14 +1,20 @@
 # MAGIC POOM
 
-![MAGIC POOM on a POOM, with an eye where the 8 should be](pictures/header.png)
+<p align="center">
+  <img src="pictures/header.png" alt="MAGIC POOM on a POOM, with an eye where the 8 should be">
+</p>
 
-[![Install on your POOM](https://jaychugstein.github.io/POOM-Apps/images/install.png)](https://jaychugstein.github.io/POOM-Apps/#MagicPoom)
+<p align="center">
+  <a href="https://jaychugstein.github.io/POOM-Apps/#MagicPoom"><img src="https://jaychugstein.github.io/POOM-Apps/images/install.png" alt="Install on your POOM" width="200"></a>
+</p>
 
 **Ask it something. Shake it. Something in the dark floats up and tells you. It has never once been unsure of itself, and it would like you to stop asking how it knows.**
 
 MAGIC POOM is a fortune-telling ball for the [POOM](https://github.com/The-POOM/the_poom) handheld. A twenty-sided die floats in black liquid behind a round window. It tumbles when you shake it, rises out of the murk, taps the glass, and settles flat with your answer.
 
-![Shaking the POOM, and an answer floating up](pictures/asking.gif)
+<p align="center">
+  <img src="pictures/asking.gif" alt="Shaking the POOM, and an answer floating up">
+</p>
 
 **Version 0.6** · [Meet it](#meet-it) · [How to ask](#how-to-ask) · [How it works](#how-it-works) · [Put it on your POOM](#put-it-on-your-poom)
 
@@ -30,7 +36,9 @@ MAGIC POOM is a fortune-telling ball for the [POOM](https://github.com/The-POOM/
 
 **Friends:** "They." Please don't ask who.
 
-![The title screen. Watch the 8](pictures/title.gif)
+<p align="center">
+  <img src="pictures/title.gif" alt="The title screen. Watch the 8">
+</p>
 
 ## How to ask
 
@@ -67,7 +75,9 @@ How you shake it doesn't change your odds. It would like you to believe that.
 - **Leave it alone.** After a while it goes back down, then comes up to ask for another question.
 - **Watch the title screen.** Keep watching.
 
-![Tilting the POOM, and the die drifting in the liquid](pictures/tilting.gif)
+<p align="center">
+  <img src="pictures/tilting.gif" alt="Tilting the POOM, and the die drifting in the liquid">
+</p>
 
 ### Buttons
 
@@ -81,7 +91,9 @@ You don't need any, but these are there:
 
 ## Everything it can say
 
-![All 44 answers](pictures/answers.png)
+<p align="center">
+  <img src="pictures/answers.png" alt="All 44 answers">
+</p>
 
 There are 20 ways to say yes, 20 ways to say no, and 4 ways to not say. For each question, the die is given ten yes faces, eight no faces and two that won't tell you. It never gives you the same answer twice in a row.
 
@@ -127,7 +139,9 @@ New answers are dealt onto the faces while the die is too deep to read. After th
 
 ## Put it on your POOM
 
-[![Install on your POOM](https://jaychugstein.github.io/POOM-Apps/images/install.png)](https://jaychugstein.github.io/POOM-Apps/#MagicPoom)
+<p align="center">
+  <a href="https://jaychugstein.github.io/POOM-Apps/#MagicPoom"><img src="https://jaychugstein.github.io/POOM-Apps/images/install.png" alt="Install on your POOM" width="200"></a>
+</p>
 
 1. Open **[the install page](https://jaychugstein.github.io/POOM-Apps/#MagicPoom)** in **Chrome or Edge** on a computer.
 2. Switch your POOM off and plug it in, using its right-side port. Hold **A** while you switch it on.
