@@ -1,7 +1,7 @@
 # MAGIC POOM BALL
 
 <p align="center">
-  <img src="pictures/header.png" alt="MAGIC POOM BALL on a POOM, with an eye where the 8 should be">
+  <img src="pictures/on-a-poom.gif" alt="MAGIC POOM BALL on a real POOM. The 8 turns into an eye, the ball tumbles, and the answer floats up: the spirits say yes">
 </p>
 
 <p align="center">
