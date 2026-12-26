@@ -117,14 +117,14 @@ until build; do
   elif [ ! -f "$B/make-more-room" ]; then
     touch "$B/make-more-room"
   else
-    fail "the POOM's app space is full. Nothing on your POOM changed. Copy what Terminal shows and send it to Claude."
+    fail "the POOM's app space is full. Nothing on your POOM changed. Copy what Terminal shows and post it at github.com/jaychugstein/MAGIC-POOM-BALL/issues"
   fi
   echo
   echo "Almost there: your apps need a bit more room. Building again to make some. This one takes a while."
   echo
 done
 
-grep -q '^CONFIG_SPIRAM=y' "$B/sdkconfig" || fail "the POOM's extra memory didn't switch on. Copy what Terminal shows and send it to Claude."
+grep -q '^CONFIG_SPIRAM=y' "$B/sdkconfig" || fail "the POOM's extra memory didn't switch on. Copy what Terminal shows and post it at github.com/jaychugstein/MAGIC-POOM-BALL/issues"
 
 echo
 grep -i "bytes.*free" "$LOG" | tail -1
